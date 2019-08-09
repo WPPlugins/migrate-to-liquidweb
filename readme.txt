@@ -3,7 +3,7 @@ Contributors: blogvault, akshatc, liquidweb
 Tags: liquidweb, migration
 Requires at least: 4.0
 Tested up to: 5.2.1
-Stable tag: trunk
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,9 @@ We are always wanting to assist and help out in any way that we can. If you enco
 No, that's the beauty of this plugin. It runs on a SAAS based technology and a secure web address that runs everything in the background. Once you start the migration you can close the window at any time and come back to it later while it's still running, no need to wait for hours. You will also receive an email once the migration has completed.
 
 == Changelog ==
+= 2.1 =
+* Restructuring classes
+
 = 1.88 =
 * Callback improvements
 

@@ -10,7 +10,7 @@
 		</div>
 
 		<div id="wrapper toplevel_page_liquidweb-automated-migration">
-		<form id="liquidweb_migrate_form" dummy=">" action="<?php echo $this->bvmain->appUrl(); ?>/home/migrate" onsubmit="document.getElementById('migratesubmit').disabled = true;" style="padding:0 2% 2em 1%;" method="post" name="signup">
+		<form id="liquidweb_migrate_form" dummy=">" action="<?php echo $this->bvinfo->appUrl(); ?>/home/migrate" onsubmit="document.getElementById('migratesubmit').disabled = true;" style="padding:0 2% 2em 1%;" method="post" name="signup">
 				<h1>Migrate My Site to LiquidWeb</h1>
 				<div class="lw-video">
 					<iframe width="560" height="315" src="https://www.youtube.com/embed/sTKAKCUKwrg" frameborder="0" allowfullscreen></iframe>
