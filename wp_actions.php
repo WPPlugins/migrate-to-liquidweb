@@ -16,7 +16,6 @@ if (!class_exists('LWWPAction')) :
 		}
 	
 		public function activate() {
-			$account = LWAccount::find($this->settings);
 			if (!isset($_REQUEST['blogvaultkey'])) {
 				##BVKEYSLOCATE##
 			}
@@ -26,7 +25,7 @@ if (!class_exists('LWWPAction')) :
 				$this->siteinfo->basic($info);
 				$this->bvapi->pingbv('/bvapi/activate', $info);
 			} else {
-				$account->setup();
+				LWAccount::setup($this->settings);
 			}
 		}
 

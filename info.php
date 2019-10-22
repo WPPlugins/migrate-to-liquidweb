@@ -9,7 +9,7 @@ if (!class_exists('LWInfo')) :
 		public $badgeinfo = 'lwbadge';
 		public $ip_header_option = 'lwipheader';
 		public $brand_option = 'lwbrand';
-		public $version = '3.1';
+		public $version = '3.2';
 		public $webpage = 'https://www.liquidweb.com';
 		public $appurl = 'https://migrate.blogvault.net';
 		public $slug = 'migrate-to-liquidweb/liquidweb.php';
@@ -78,7 +78,6 @@ if (!class_exists('LWInfo')) :
 		public function respInfo() {
 			return array(
 				"bvversion" => $this->version,
-				"asymauth" => "true",
 				"sha1" => "true"
 			);
 		}
