@@ -14,7 +14,10 @@
 				<h1>Migrate My Site to LiquidWeb</h1>
 				<div class="lw-video">
 					<iframe width="560" height="315" src="https://www.youtube.com/embed/sTKAKCUKwrg" frameborder="0" allowfullscreen></iframe>
-					<p>For full instructions, please visit our <a href="https://www.liquidweb.com/kb/migrating-to-liquid-web-with-managed-wordpress-portal/">Knowledgebase Article</a>.</p>
+					<p>For detailed instructions on how to migrate your site, please visit our Knowledgebase Articles for 
+						<a href="https://help.nexcess.net/74095-wordpress/migrating-to-nexcess-with-managed-wordpress-and-managed-woocommerce-hosting">Nexcess</a> or 
+						<a href="https://www.liquidweb.com/kb/migrating-to-liquid-web-with-managed-wordpress-portal/">Liquid Web</a>
+					</p>
 				</div>
 					<p><font size="3">The LiquidWeb WP Migrate plugin makes it very easy to migrate your entire site from your previous hosting provider to LiquidWeb.
 					<?php if ($_error == "email") {
