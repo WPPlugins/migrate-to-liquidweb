@@ -21,6 +21,13 @@ class LWWPAdmin {
 		}
 	}
 
+	function removeAdminNotices() {
+		if (array_key_exists('page', $_REQUEST) && $_REQUEST['page'] == $this->bvinfo->plugname) {
+			remove_all_actions('admin_notices');
+			remove_all_actions('all_admin_notices');
+		}
+	}
+
 	public function initHandler() {
 		if (!current_user_can('activate_plugins'))
 			return;
@@ -49,8 +56,9 @@ class LWWPAdmin {
 		$brand = $this->bvinfo->getBrandInfo();
 		if (!$brand || (!array_key_exists('hide', $brand) && !array_key_exists('hide_from_menu', $brand))) {
 			$bname = $this->bvinfo->getBrandName();
+			$icon = $this->bvinfo->getBrandIcon();
 			add_menu_page($bname, $bname, 'manage_options', $this->bvinfo->plugname,
-					array($this, 'adminPage'), plugins_url('img/icon.png',  __FILE__ ));
+					array($this, 'adminPage'), plugins_url($icon,  __FILE__ ));
 		}
 	}
 

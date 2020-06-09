@@ -5,19 +5,25 @@ if (!class_exists('LWInfo')) :
 	class LWInfo {
 		public $settings;
 		public $plugname = 'liquidweb';
-		public $brandname = 'LiquidWeb Migrate';
+		public $brandname = 'LiquidWeb & Nexcess Migrate';
 		public $badgeinfo = 'lwbadge';
 		public $ip_header_option = 'lwipheader';
 		public $brand_option = 'lwbrand';
-		public $version = '3.4';
+		public $version = '4.29';
 		public $webpage = 'https://www.liquidweb.com';
 		public $appurl = 'https://migrate.blogvault.net';
 		public $slug = 'migrate-to-liquidweb/liquidweb.php';
 		public $plug_redirect = 'lwredirect';
 		public $logo = '../img/liquidweb-logo.png';
+		public $brand_icon = '/img/icon.png';
 
 		public function __construct($settings) {
 			$this->settings = $settings;
+		}
+
+		public function isManualSignup() {
+			$scanOption = $this->settings->getOption('bvmanualsignup');
+			return (isset($scanOption) && $scanOption == 1);
 		}
 
 		public function getBrandInfo() {
@@ -29,11 +35,20 @@ if (!class_exists('LWInfo')) :
 			if ($brand && array_key_exists('menuname', $brand)) {
 				return $brand['menuname'];
 			}
+		  
 			return $this->brandname;
 		}
 
-		public function getMonitTime() {
-			$time = $this->settings->getOption('bvmonittime');
+		public function getBrandIcon() {
+			$brand = $this->getBrandInfo();
+			if ($brand && array_key_exists('brand_icon', $brand)) {
+				return $brand['brand_icon'];
+			}
+			return $this->brand_icon;
+		}
+
+		public function getWatchTime() {
+			$time = $this->settings->getOption('bvwatchtime');
 			return ($time ? $time : 0);
 		}
 
@@ -48,10 +63,10 @@ if (!class_exists('LWInfo')) :
 				return $this->appurl;
 			}
 		}
-		
+
 		public function isActivePlugin() {
 			$expiry_time = time() - (3 * 24 * 3600);
-			return ($this->getMonitTime() > $expiry_time);
+			return ($this->getWatchTime() > $expiry_time);
 		}
 
 		public function isProtectModuleEnabled() {
@@ -63,6 +78,7 @@ if (!class_exists('LWInfo')) :
 			return ($this->settings->getOption('bvdynplug') === $this->plugname) &&
 				$this->isActivePlugin();
 		}
+
 		public function isActivateRedirectSet() {
 			return ($this->settings->getOption($this->plug_redirect) === 'yes') ? true : false;
 		}
@@ -75,10 +91,11 @@ if (!class_exists('LWInfo')) :
 			return $this->getBrandName() === 'BlogVault';
 		}
 
-		public function respInfo() {
+		public function info() {
 			return array(
 				"bvversion" => $this->version,
-				"sha1" => "true"
+				"sha1" => "true",
+				"plugname" => $this->plugname
 			);
 		}
 	}

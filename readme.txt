@@ -2,9 +2,9 @@
 Contributors: blogvault, akshatc, liquidweb
 Tags: liquidweb, migration
 Requires at least: 4.0
-Requires PHP: 5.4.0
 Tested up to: 5.4
-Stable tag: 3.4
+Requires PHP: 5.4.0
+Stable tag: 4.29
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,11 +27,8 @@ After installing you need to activate the plugin.
 == Frequently Asked Questions ==
 
 = 1) How do I migrate a website? =
-For detailed instructions on how to migrate your site, please visit our Knowledgebase Articles for Nexcess or Liquid Web.
 
-Liquid Web: **[Migrating to Liquid Web with Managed WordPress Portal](https://www.liquidweb.com/kb/migrating-to-liquid-web-with-managed-wordpress-portal/)**
-
-Nexcess: **[Migrating to Nexcess with managed WordPress Hosting](https://help.nexcess.net/74095-wordpress/migrating-to-nexcess-with-managed-wordpress-and-managed-woocommerce-hosting)**
+For detailed instructions on how to migrate your site over please visit [How to Migrate your Site to Liquid Web](https://www.liquidweb.com/kb/migrating-to-liquid-web-with-managed-wordpress-portal/)
 
 = 2) How long does it take to migrate a website? =
 
@@ -50,6 +47,13 @@ We are always wanting to assist and help out in any way that we can. If you enco
 No, that's the beauty of this plugin. It runs on a SAAS based technology and a secure web address that runs everything in the background. Once you start the migration you can close the window at any time and come back to it later while it's still running, no need to wait for hours. You will also receive an email once the migration has completed.
 
 == Changelog ==
+= 4.29 =
+* Adding support for FTP for nexcess and imporved UI
+* Fetching Mysql Version
+* Robust data fetch APIs
+* Core plugin changes
+* Sanitizing incoming params
+
 = 3.4 =
 * Plugin branding fixes
 

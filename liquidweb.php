@@ -5,11 +5,11 @@ Plugin URI: https://www.liquidweb.com
 Description: Migrating your site(s) to the LiquidWeb WordPress Hosting platform has never been so easy.
 Author: LiquidWeb
 Author URI: https://www.liquidweb.com
-Version: 3.4
+Version: 4.29
 Network: True
  */
 
-/*  Copyright 2017  LiquidWeb Migrate  (email : support@blogvault.net)
+/*  Copyright 2017  LiquidWeb & Nexcess Migrate  (email : support@blogvault.net)
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License, version 2, as 
@@ -28,6 +28,7 @@ Network: True
 /* Global response array */
 
 if (!defined('ABSPATH')) exit;
+
 require_once dirname( __FILE__ ) . '/wp_settings.php';
 require_once dirname( __FILE__ ) . '/wp_site_info.php';
 require_once dirname( __FILE__ ) . '/wp_db.php';
@@ -65,6 +66,7 @@ if (is_admin()) {
 		add_action('admin_menu', array($wpadmin, 'menu'));
 	}
 	add_filter('plugin_action_links', array($wpadmin, 'settingsLink'), 10, 2);
+	add_action('admin_head', array($wpadmin, 'removeAdminNotices'), 3);
 	##ACTIVATEWARNING##
 	add_action('admin_enqueue_scripts', array($wpadmin, 'lwsecAdminMenu'));
 }
@@ -80,7 +82,7 @@ if ((array_key_exists('bvplugname', $_REQUEST)) && ($_REQUEST['bvplugname'] == "
 	require_once dirname( __FILE__ ) . '/callback/request.php';
 	require_once dirname( __FILE__ ) . '/recover.php';
 
-	$pubkey = $_REQUEST['pubkey'];
+	$pubkey = LWAccount::sanitizeKey($_REQUEST['pubkey']);
 
 	if (array_key_exists('rcvracc', $_REQUEST)) {
 		$account = LWRecover::find($bvsettings, $pubkey);
@@ -92,13 +94,15 @@ if ((array_key_exists('bvplugname', $_REQUEST)) && ($_REQUEST['bvplugname'] == "
 	$response = new BVCallbackResponse($request->bvb64cksize);
 
 	if ($account && (1 === $account->authenticate($request))) {
+		##BVBASEPATH##
+
 		require_once dirname( __FILE__ ) . '/callback/handler.php';
 		$params = $request->processParams($_REQUEST);
 		if ($params === false) {
 			$resp = array(
-				"account_info" => $account->respInfo(),
-				"request_info" => $request->respInfo(),
-				"bvinfo" => $bvinfo->respInfo(),
+				"account_info" => $account->info(),
+				"request_info" => $request->info(),
+				"bvinfo" => $bvinfo->info(),
 				"statusmsg" => "BVPRMS_CORRUPTED"
 			);
 			$response->terminate($resp);
@@ -115,9 +119,9 @@ if ((array_key_exists('bvplugname', $_REQUEST)) && ($_REQUEST['bvplugname'] == "
 		}
 	} else {
 		$resp = array(
-			"account_info" => $account ? $account->respInfo() : array("error" => "ACCOUNT_NOT_FOUND"),
-			"request_info" => $request->respInfo(),
-			"bvinfo" => $bvinfo->respInfo(),
+			"account_info" => $account ? $account->info() : array("error" => "ACCOUNT_NOT_FOUND"),
+			"request_info" => $request->info(),
+			"bvinfo" => $bvinfo->info(),
 			"statusmsg" => "FAILED_AUTH",
 			"api_pubkey" => substr(LWAccount::getApiPublicKey($bvsettings), 0, 8),
 			"def_sigmatch" => substr(LWAccount::getSigMatch($request, LWRecover::getDefaultSecret($bvsettings)), 0, 8)
