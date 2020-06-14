@@ -1,15 +1,15 @@
 <?php
 /*
-Plugin Name: Migrate To LiquidWeb
+Plugin Name: Migrate To Liquid Web & Nexcess
 Plugin URI: https://www.liquidweb.com
-Description: Migrating your site(s) to the LiquidWeb WordPress Hosting platform has never been so easy.
-Author: LiquidWeb
+Description: Migrating your site(s) to the Liquid Web & Nexcess WordPress Hosting platform has never been so easy.
+Author: Liquid Web
 Author URI: https://www.liquidweb.com
-Version: 4.29
+Version: 4.31
 Network: True
  */
 
-/*  Copyright 2017  LiquidWeb & Nexcess Migrate  (email : support@blogvault.net)
+/*  Copyright 2017  Liquid Web & Nexcess Migrate  (email : support@blogvault.net)
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License, version 2, as 

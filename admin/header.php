@@ -28,7 +28,7 @@ if (!defined('ABSPATH')) exit;
 		<a href="https://help.nexcess.net/74095-wordpress/migrating-to-nexcess-with-managed-wordpress-and-managed-woocommerce-hosting">Nexcess</a> or 
 		<a href="https://www.liquidweb.com/kb/migrating-to-liquid-web-with-managed-wordpress-portal/">Liquid Web</a>
 	</p>
-	<p><font size="3">The LiquidWeb WP Migrate plugin makes it very easy to migrate your entire site from your previous hosting provider to LiquidWeb.
+	<p><font size="3">The Liquid Web & Nexcess WP Migrate plugin makes it very easy to migrate your entire site from your previous hosting provider to Liquid Web & Nexcess.
 </div>
 <?php
 	if (isset($error_message)) {

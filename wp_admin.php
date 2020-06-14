@@ -145,8 +145,8 @@ class LWWPAdmin {
 		if (!LWAccount::isConfigured($this->settings) && $hook_suffix == 'index.php' ) {
 ?>
 			<div id="message" class="updated" style="padding: 8px; font-size: 16px; background-color: #dff0d8">
-						<a class="button-primary" href="<?php echo $this->mainUrl(); ?>">Activate Liquid Web Migrate</a>
-						&nbsp;&nbsp;&nbsp;<b>Almost Done:</b> Activate your Liquid Web account to migrate your site.
+						<a class="button-primary" href="<?php echo $this->mainUrl(); ?>">Activate Liquid Web & Nexcess Migrate</a>
+						&nbsp;&nbsp;&nbsp;<b>Almost Done:</b> Activate your Liquid Web & Nexcess account to migrate your site.
 			</div>
 <?php
 		}

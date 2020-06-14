@@ -1,23 +1,23 @@
-=== Migrate To Liquid Web ===
-Contributors: blogvault, akshatc, liquidweb
+=== Migrate To Liquid Web & Nexcess ===
+Contributors: blogvault, akshatc, liquidweb, nexcess
 Tags: liquidweb, migration
 Requires at least: 4.0
 Tested up to: 5.4
 Requires PHP: 5.4.0
-Stable tag: 4.29
+Stable tag: 4.31
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Migrating your site(s) to the Liquid Web WordPress Hosting platform has never been so easy.
+Migrating your site(s) to the Liquid Web & Nexcess WordPress Hosting platform has never been so easy.
 
 == Description ==
 
-The Migrate to Liquid Web plugin makes it very easy for you to migrate your site(s) to the Liquid Web Managed WordPress Hosting platform. The plugin takes care of everything, from copying all the data to transforming config files and importing this to the Liquid Web server. Just start the migration and the plugin will do all the heavy work!
+The Migrate to Liquid Web & Nescess plugin makes it very easy for you to migrate your site(s) to the Liquid Web Managed WordPress Hosting platform. The plugin takes care of everything, from copying all the data to transforming config files and importing this to the Liquid Web server. Just start the migration and the plugin will do all the heavy work!
 
 
 == Installation ==
 
-= There are two ways to install the Liquid Web plugin: =
+= There are two ways to install the plugin: =
 
 1. Download the plugin through the ‘Plugins’ menu in your WordPress admin panel.
 2. Upload the migrate-to-liquidweb folder to the /wp-content/plugins/ directory through sFTP.
@@ -47,6 +47,9 @@ We are always wanting to assist and help out in any way that we can. If you enco
 No, that's the beauty of this plugin. It runs on a SAAS based technology and a secure web address that runs everything in the background. Once you start the migration you can close the window at any time and come back to it later while it's still running, no need to wait for hours. You will also receive an email once the migration has completed.
 
 == Changelog ==
+= 4.31 =
+* Updating Plugin Name
+
 = 4.29 =
 * Adding support for FTP for nexcess and imporved UI
 * Fetching Mysql Version
