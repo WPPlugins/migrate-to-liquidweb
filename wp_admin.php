@@ -39,7 +39,7 @@ class LWWPAdmin {
 				(array_key_exists('page', $_REQUEST) &&
 				$_REQUEST['page'] == $this->bvinfo->plugname)) {
 			$keys = str_split($_REQUEST['blogvaultkey'], 32);
-			LWAccount::addAccount($this->settings, $keys[0], $keys[1]);
+			LWAccount::addAccount($this->settings, LWAccount::sanitizeKey($keys[0]), LWAccount::sanitizeKey($keys[1]));
 			if (array_key_exists('redirect', $_REQUEST)) {
 				$location = $_REQUEST['redirect'];
 				wp_redirect($this->bvinfo->appUrl().'/migration/'.$location);
@@ -100,7 +100,7 @@ class LWWPAdmin {
 			echo '<div style="padding-bottom:0.5px; color:red;"><p>Incorrect Email.</p></div>';
 		}
 		else if (($error == "custom") && isset($_REQUEST['bvnonce']) && wp_verify_nonce($_REQUEST['bvnonce'], "bvnonce")) {
-			echo '<div style="padding-bottom:0.5px;color: red;"><p>'.base64_decode($_REQUEST['message']).'</p></div>';
+			echo '<div style="padding-bottom:0.5px;color: red;"><p>'.esc_html(base64_decode($_REQUEST['message'])).'</p></div>';
 		}
 	}
 
