@@ -10,7 +10,7 @@ if (!class_exists('LWInfo')) :
 		public $badgeinfo = 'lwbadge';
 		public $ip_header_option = 'lwipheader';
 		public $brand_option = 'lwbrand';
-		public $version = '4.57';
+		public $version = '4.62';
 		public $webpage = 'https://www.liquidweb.com';
 		public $appurl = 'https://migrate.blogvault.net';
 		public $slug = 'migrate-to-liquidweb/liquidweb.php';
@@ -19,7 +19,7 @@ if (!class_exists('LWInfo')) :
 		public $brand_icon = '/img/icon.png';
 		public $services_option_name = 'BVSERVICESOPTIONNAME';
 
-		const DB_VERSION = '2';
+		const DB_VERSION = '3';
 
 		public function __construct($settings) {
 			$this->settings = $settings;
