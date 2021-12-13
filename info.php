@@ -10,7 +10,7 @@ if (!class_exists('LWInfo')) :
 		public $badgeinfo = 'lwbadge';
 		public $ip_header_option = 'lwipheader';
 		public $brand_option = 'lwbrand';
-		public $version = '4.62';
+		public $version = '4.68';
 		public $webpage = 'https://www.liquidweb.com';
 		public $appurl = 'https://migrate.blogvault.net';
 		public $slug = 'migrate-to-liquidweb/liquidweb.php';
@@ -108,8 +108,13 @@ if (!class_exists('LWInfo')) :
 		}
 
 		public function isDynSyncModuleEnabled() {
-			return ($this->settings->getOption('bvdynplug') === $this->plugname) &&
-				$this->isActivePlugin();
+			if ($this->isServiceActive("dynsync")) {
+				$dynconfig = $this->config['dynsync'];
+				if (array_key_exists('dynplug', $dynconfig) && ($dynconfig['dynplug'] === $this->plugname)) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		public function isServiceActive($service) {

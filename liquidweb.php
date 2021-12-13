@@ -5,7 +5,7 @@ Plugin URI: https://www.liquidweb.com
 Description: Migrating your site(s) to the Liquid Web & Nexcess WordPress Hosting platform has never been so easy.
 Author: Liquid Web
 Author URI: https://www.liquidweb.com
-Version: 4.62
+Version: 4.68
 Network: True
  */
 
@@ -28,6 +28,7 @@ Network: True
 /* Global response array */
 
 if (!defined('ABSPATH')) exit;
+##OLDWPR##
 
 require_once dirname( __FILE__ ) . '/wp_settings.php';
 require_once dirname( __FILE__ ) . '/wp_site_info.php';
@@ -98,6 +99,7 @@ if ((array_key_exists('bvplugname', $_REQUEST)) && ($_REQUEST['bvplugname'] == "
 		##BVBASEPATH##
 
 		require_once dirname( __FILE__ ) . '/callback/handler.php';
+
 		$params = $request->processParams($_REQUEST);
 		if ($params === false) {
 			$resp = array(
