@@ -10,7 +10,7 @@ if (!class_exists('LWInfo')) :
 		public $badgeinfo = 'lwbadge';
 		public $ip_header_option = 'lwipheader';
 		public $brand_option = 'lwbrand';
-		public $version = '4.68';
+		public $version = '4.69';
 		public $webpage = 'https://www.liquidweb.com';
 		public $appurl = 'https://migrate.blogvault.net';
 		public $slug = 'migrate-to-liquidweb/liquidweb.php';
