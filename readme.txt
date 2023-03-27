@@ -2,9 +2,9 @@
 Contributors: blogvault, akshatc, liquidweb, nexcess
 Tags: liquidweb, migration
 Requires at least: 4.0
-Tested up to: 6.1
+Tested up to: 6.2
 Requires PHP: 5.4.0
-Stable tag: 4.78
+Stable tag: 4.97
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,12 @@ No, that's the beauty of this plugin. It runs on a SAAS-based technology and a s
 BlogVault is designed to be used to migrate to Managed WordPress and Managed WooCommerce plans on Nexcess and does not support WordPress sites running on VPS plans on Liquid Web.
 
 == Changelog ==
+= 4.97 =
+* Code Improvements
+* Sync Improvements
+* Code Cleanup
+* Bug Fixes
+
 = 4.78 =
 * Better handling for plugin, theme infos
 * Sync Improvements

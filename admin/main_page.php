@@ -1,10 +1,10 @@
 <header class="header-container">
-	<img class="liquidweb-logo" src="<?php echo plugins_url("/../img/liquidweb-logo.png", __FILE__); ?>">
-	<img class="blogvault-logo" src="<?php echo plugins_url("/../img/blogvault-logo.png", __FILE__); ?>">
+	<img class="liquidweb-logo" src="<?php echo esc_url(plugins_url("/../img/liquidweb-logo.png", __FILE__)); ?>">
+	<img class="blogvault-logo" src="<?php echo esc_url(plugins_url("/../img/blogvault-logo.png", __FILE__)); ?>">
 </header>
 <main class="text-center">
 	<div class="card">
-		<form action="<?php echo $this->bvinfo->appUrl(); ?>/migration/migrate" method="post" name="signup">
+		<form action="<?php echo esc_url($this->bvinfo->appUrl()); ?>/migration/migrate" method="post" name="signup">
 			<h1 class="card-title">Migrate My Site to Liquid Web / Nexcess</h1>
 			<p class="card-description">
 				The Liquid Web & Nexcess WP Migrate plugin makes it very easy to migrate your entire site from your previous hosting provider to Liquid Web &
