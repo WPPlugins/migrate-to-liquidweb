@@ -4,7 +4,7 @@ Tags: liquidweb, migration
 Requires at least: 4.0
 Tested up to: 6.2
 Requires PHP: 5.4.0
-Stable tag: 4.97
+Stable tag: 5.05
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,27 +30,35 @@ After installing you need to activate the plugin.
 
 For detailed instructions on how to migrate your site over, please visit [How to Migrate your Site to Nexcess](https://www.nexcess.net/help/migrating-to-nexcess-with-managed-wordpress-and-managed-woocommerce-hosting/)
 
-= 2) How long does it take to migrate a website? =
+= 2) Why do you need my email? =
+
+We require an email address to send you updates on the migration process, notify you of any errors that occur during the migration.
+
+= 3) How long does it take to migrate a website? =
 
 This can range anywhere from 30 minutes to several hours depending on the size of the website. On average, migrations to Liquid Web take about 1 hour.
 
-= 3) Can I migrate a site from WordPress.com? =
+= 4) Can I migrate a site from WordPress.com? =
 
 Currently you can only migrate a self hosted WordPress installation, the plugin does not support migrating from WordPress.com.
 
-= 4) What happens if I run into an error after the migration is complete? =
+= 5) What happens if I run into an error after the migration is complete? =
 
 We are always wanting to assist and help out in any way that we can. If you encounter any type of issue please use the support section of our plugin.
 
-= 5) Do I need to leave the window open while the migration is processing? =
+= 6) Do I need to leave the window open while the migration is processing? =
 
 No, that's the beauty of this plugin. It runs on a SAAS-based technology and a secure web address that runs everything in the background. Once you start the migration you can close the window at any time and come back to it later while it's still running, no need to wait for hours. You will also receive an email once the migration has completed.
 
-= 6) Can this plugin be used to migrate to Liquid Web VPS plans? =
+= 7) Can this plugin be used to migrate to Liquid Web VPS plans? =
 
 BlogVault is designed to be used to migrate to Managed WordPress and Managed WooCommerce plans on Nexcess and does not support WordPress sites running on VPS plans on Liquid Web.
 
 == Changelog ==
+= 5.05 =
+* Code Improvements for PHP 8.2 compatibility
+* Site Health BugFix
+
 = 4.97 =
 * Code Improvements
 * Sync Improvements

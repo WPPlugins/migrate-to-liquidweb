@@ -10,7 +10,7 @@ if (!class_exists('LWInfo')) :
 		public $badgeinfo = 'lwbadge';
 		public $ip_header_option = 'lwipheader';
 		public $brand_option = 'lwbrand';
-		public $version = '4.97';
+		public $version = '5.05';
 		public $webpage = 'https://www.liquidweb.com';
 		public $appurl = 'https://migrate.blogvault.net';
 		public $slug = 'migrate-to-liquidweb/liquidweb.php';
@@ -21,7 +21,7 @@ if (!class_exists('LWInfo')) :
 		public $author = 'Liquid Web';
 		public $title = 'Migrate To Liquid Web & Nexcess';
 
-		const DB_VERSION = '3';
+		const DB_VERSION = '4';
 
 		public function __construct($settings) {
 			$this->settings = $settings;
