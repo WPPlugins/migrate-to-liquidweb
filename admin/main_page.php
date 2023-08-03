@@ -17,7 +17,6 @@
 				</a>
 			</p>
 			<hr class="my-4">
-			<?php $this->showErrors(); ?>
 			<div class="form-content">
 				<label class="email-label" required>Email</label>
 				<br>

@@ -27,7 +27,6 @@ if (!class_exists('LWWPAction')) :
 			} else {
 				LWAccount::setup($this->settings);
 			}
-			##ENABLECACHE##
 		}
 
 		public function deactivate() {
