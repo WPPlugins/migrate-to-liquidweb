@@ -5,7 +5,7 @@ Plugin URI: https://www.liquidweb.com
 Description: Migrating your site(s) to the Liquid Web & Nexcess WordPress Hosting platform has never been so easy.
 Author: Liquid Web
 Author URI: https://www.liquidweb.com
-Version: 5.24
+Version: 5.25
 Network: True
  */
 

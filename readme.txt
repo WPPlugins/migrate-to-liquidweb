@@ -2,9 +2,9 @@
 Contributors: blogvault, akshatc, liquidweb, nexcess
 Tags: liquidweb, migration
 Requires at least: 4.0
-Tested up to: 6.3
+Tested up to: 6.5
 Requires PHP: 5.4.0
-Stable tag: 5.24
+Stable tag: 5.25
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Migrating your site(s) to the Liquid Web & Nexcess WordPress Hosting platform ha
 
 == Description ==
 
-The Migrate to Liquid Web & Nexcess plugin makes it easy to migrate your site(s) to the Nexcess Managed WordPress Hosting platform. The plugin takes care of everything, from copying all the data to transforming config files and importing this to the Nexcess server. Start the migration, and the plugin will do all the heavy work!
+The Migrate to Liquid Web & Nexcess plugin makes it easy to migrate your site(s) to the [Nexcess Managed WordPress Hosting platform](https://www.liquidweb.com/products/managed-wordpress/). The plugin takes care of everything, from copying all the data to transforming config files and importing this to the Nexcess server. Start the migration, and the plugin will do all the heavy work!
 
 
 == Installation ==
@@ -55,6 +55,9 @@ No, that's the beauty of this plugin. It runs on a SAAS-based technology and a s
 BlogVault is designed to be used to migrate to Managed WordPress and Managed WooCommerce plans on Nexcess and does not support WordPress sites running on VPS plans on Liquid Web.
 
 == Changelog ==
+= 5.25 =
+* Bug fix get_admin_url
+
 = 5.24 =
 * SHA256 Support
 * Stream Improvements
