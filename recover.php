@@ -7,9 +7,14 @@ if (!class_exists('LWRecover')) :
 		public static function defaultSecret($settings) {
 			$secret = self::getDefaultSecret($settings);
 			if (empty($secret)) {
-				$secret = LWAccount::randString(32);
-				self::updateDefaultSecret($settings, $secret);
+				$secret = LWRecover::refreshDefaultSecret($settings);
 			}
+			return $secret;
+		}
+
+		public static function refreshDefaultSecret($settings) {
+			$secret = LWAccount::randString(32);
+			self::updateDefaultSecret($settings, $secret);
 			return $secret;
 		}
 

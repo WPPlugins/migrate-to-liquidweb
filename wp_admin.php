@@ -34,7 +34,9 @@ class LWWPAdmin {
 
 		if ($this->bvinfo->isActivateRedirectSet()) {
 			$this->settings->updateOption($this->bvinfo->plug_redirect, 'no');
-			wp_redirect($this->mainUrl());
+			if (!wp_doing_ajax()) {
+				wp_redirect($this->mainUrl());
+			}
 		}
 	}
 
@@ -127,7 +129,7 @@ class LWWPAdmin {
 		require_once dirname( __FILE__ ) . '/admin/main_page.php';
 	}
 
-	public function initBranding($plugins) {
+	public function initWhitelabel($plugins) {
 		$slug = $this->bvinfo->slug;
 
 		if (!is_array($plugins) || !isset($slug, $plugins)) {
