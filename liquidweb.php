@@ -5,7 +5,7 @@ Plugin URI: https://www.liquidweb.com
 Description: Migrating your site(s) to the Liquid Web & Nexcess WordPress Hosting platform has never been so easy.
 Author: Liquid Web
 Author URI: https://www.liquidweb.com
-Version: 6.72
+Version: 6.86
 Network: True
 License: GPLv2 or later
 License URI: [http://www.gnu.org/licenses/gpl-2.0.html](http://www.gnu.org/licenses/gpl-2.0.html)
@@ -61,13 +61,16 @@ register_deactivation_hook(__FILE__, array($wp_action, 'deactivate'));
 
 
 add_action('wp_footer', array($wp_action, 'footerHandler'), 100);
+
 add_action('lw_clear_bv_services_config', array($wp_action, 'clear_bv_services_config'));
+
 
 ##SOADDUNINSTALLACTION##
 
 ##DISABLE_OTHER_OPTIMIZATION_PLUGINS##
 
 ##WPCLIMODULE##
+##RESTAPIMODULE##
 
 if (is_admin()) {
 	require_once dirname( __FILE__ ) . '/wp_admin.php';
@@ -96,8 +99,8 @@ if ((array_key_exists('bvreqmerge', $_POST)) || (array_key_exists('bvreqmerge', 
 
 ##REMOVE_BV_PRELOAD_MODULE##
 ##PHP_ERROR_MONITORING_MODULE##
+##ACTLOGMODULE##
 if ($bvinfo->hasValidDBVersion()) {
-	##ACTLOGMODULE##
 	##MAINTENANCEMODULE##
 }
 
@@ -136,8 +139,16 @@ if (LWHelper::getRawParam('REQUEST', 'bvplugname') == "liquidweb") {
 				$response->terminate($request->corruptedParamsResp());
 			}
 			$request->params = $params;
+			if (isset($request->pagenow)) {
+				$GLOBALS['pagenow'] = $request->pagenow;
+				if ($request->is_admin_ajax) {
+					$_SERVER['PHP_SELF'] = dirname($_SERVER['PHP_SELF']) . '/' . $request->pagenow;
+				}
+			}
 			$callback_handler = new LWCallbackHandler($bvdb, $bvsettings, $bvsiteinfo, $request, $account, $response);
-			if ($request->is_aftershutdown) {
+			if ($request->is_update_core_page) {
+				add_action('load-update-core.php', array($callback_handler, 'execute'), PHP_INT_MAX);
+			} else if ($request->is_aftershutdown) {
 				$callback_handler->deferExecutionUntilShutdown();
 			} else if ($request->is_afterload) {
 				add_action('wp_loaded', array($callback_handler, 'execute'));
